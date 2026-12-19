@@ -73,6 +73,9 @@
   .pb { display:inline-block; width:70px; height:7px; background:#eef0f3; border-radius:99px; overflow:hidden; vertical-align:middle; margin-right:6px; }
   .pb > i { display:block; height:100%; background:var(--ok); }
   .ptab td:nth-child(2) { text-align:left; }
+.rl { color:var(--late); }
+  .mini.donelate .d, .task.donelate .dd { background:linear-gradient(135deg,var(--okbg) 50%,var(--latebg) 50%); color:var(--ok); }
+  .task.donelate { border-left-color:var(--late); }
 </style>
 </head>
 <body>
@@ -283,7 +286,7 @@ function allTasks() {
     if (t.done && t.at && parseD(t.deadline)) {
       const h = Math.floor((t.at - parseD(t.deadline)) / 3600000);
       t.lateDays = h > 0 ? h : 0; t.lateHrs = t.lateDays;
-      t.status = h > 0 ? `Xong trễ ${fmtH(h)}` : 'Xong đúng hạn';
+      t.status = h > 0 ? 'Đã xong trễ hạn' : 'Đã xong đúng hạn';
     }
   });
   return T;
@@ -294,11 +297,15 @@ function fbLine(t) {
   const k = t.fbs.filter(x => x.d).length;
   return `<div class="fbl"><b>Feedback ${k}/${t.fbs.length}</b>${t.fbs.map(x => `<span class="pill ${x.d ? 'y' : 'n'}">${x.d ? '✓' : 'chưa'} ${esc(x.n)}</span>`).join('')}</div>`;
 }
+function tagHtml(t) {
+  if (t.done && t.lateDays > 0) return `<span class="tag t-ok">Đã xong <b class="rl">trễ hạn</b></span>`;
+  return `<span class="tag ${t.done ? 't-ok' : 't-idle'}">${esc(t.status)}</span>`;
+}
 function taskHtml(t) {
   const di = daysInfo(t.deadline, t.done);
   const d = t.deadline ? t.deadline.slice(0,5) : '--';
   const small = t.done ? 'xong' : (di.txt.split('· ')[1] || '');
-  return `<div class="task ${t.done ? 'done' : di.cls}"><div class="dd"><b>${esc(d)}</b><small>${esc(small)}</small></div><div class="body"><div class="chead"><div class="t">${esc(t.title)}</div><span class="tag ${t.done ? (t.lateDays > 0 ? 't-late' : 't-ok') : 't-idle'}">${esc(t.status)}</span></div>
+  return `<div class="task ${t.done ? (t.lateDays > 0 ? 'done donelate' : 'done') : di.cls}"><div class="dd"><b>${esc(d)}</b><small>${esc(small)}</small></div><div class="body"><div class="chead"><div class="t">${esc(t.title)}</div>${tagHtml(t)}</div>
     <div class="meta">${esc(t.pics.length > 4 ? 'Cả nhóm' : t.pics.map(x => x === 'All' ? 'Cả nhóm' : x).join(', '))}</div>
     ${fbLine(t)}${t.next && !t.done ? `<div class="nx">Sau đó: ${esc(t.next)}</div>` : ''}</div></div>`;
 }
@@ -311,7 +318,8 @@ function personStats(T) {
     const done = L.filter(t => t.done).length;
     const late = L.filter(t => !t.done && daysInfo(t.deadline, false).cls === 'late').length;
     const hours = L.reduce((a, t) => a + lateH(t), 0);
-    return {n, total: L.length, done, late, hours};
+    const lateAll = L.filter(t => (!t.done && daysInfo(t.deadline, false).cls === 'late') || (t.done && t.lateDays > 0)).length;
+    return {n, total: L.length, done, late, hours, lateAll};
   });
 }
 let tab = null;
@@ -328,7 +336,7 @@ function groupTasks(T, id) {
 }
 function miniHtml(t) {
   const di = daysInfo(t.deadline, t.done);
-  return `<div class="mini ${t.done ? (t.lateDays > 0 ? 'late' : 'done') : di.cls}"><div class="d">${esc(t.deadline ? t.deadline.slice(0,5) : '--')}</div><div class="x"><div>${esc(t.title)}</div><div class="m">${esc(t.pics.length > 4 ? 'Cả nhóm' : t.pics.map(x => x === 'All' ? 'Cả nhóm' : x).join(', '))}${lateH(t) ? ` · <b class="late">${t.done ? 'xong trễ' : 'trễ'} ${fmtH(lateH(t))}</b>` : ''}</div>${fbLine(t)}</div><span class="tag ${t.done ? (t.lateDays > 0 ? 't-late' : 't-ok') : 't-idle'}">${esc(t.status)}</span></div>`;
+  return `<div class="mini ${t.done ? (t.lateDays > 0 ? 'done donelate' : 'done') : di.cls}"><div class="d">${esc(t.deadline ? t.deadline.slice(0,5) : '--')}</div><div class="x"><div>${esc(t.title)}</div><div class="m">${esc(t.pics.length > 4 ? 'Cả nhóm' : t.pics.map(x => x === 'All' ? 'Cả nhóm' : x).join(', '))}${lateH(t) ? ` · <b class="late">${t.done ? 'xong trễ' : 'trễ'} ${fmtH(lateH(t))}</b>` : ''}</div>${fbLine(t)}</div>${tagHtml(t)}</div>`;
 }
 
 function render() {
@@ -357,7 +365,7 @@ function render() {
   const pct = totalAll ? Math.round(doneAll2 * 100 / totalAll) : 0;
   const overview = `<div class="card"><div class="chead"><div class="name">Tổng quan</div><span class="tag t-idle">${doneAll2}/${totalAll} việc xong · ${pct}%</span></div>
     <div class="bar2"><i style="width:${pct}%"></i></div>
-    <table class="ptab"><tr class="m"><td></td><td>Tiến độ</td><td>Đang trễ</td><td>Tổng giờ trễ</td></tr>${PS.slice().sort((a, b) => b.late - a.late || a.n.localeCompare(b.n)).map(p => `<tr><td>${esc(p.n)}</td><td><span class="pb"><i style="width:${p.total ? Math.round(p.done * 100 / p.total) : 0}%"></i></span><b>${p.total ? Math.round(p.done * 100 / p.total) : 0}%</b></td><td class="${p.late ? 'bad' : ''}">${p.late}</td><td class="${p.hours ? 'bad' : ''}">${p.hours ? fmtH(p.hours) : '–'}</td></tr>`).join('')}</table></div>`;
+    <table class="ptab"><tr class="m"><td></td><td>Tiến độ</td><td>Đang trễ</td><td>Tổng task đã trễ</td></tr>${PS.slice().sort((a, b) => b.late - a.late || a.n.localeCompare(b.n)).map(p => `<tr><td>${esc(p.n)}</td><td><span class="pb"><i style="width:${p.total ? Math.round(p.done * 100 / p.total) : 0}%"></i></span><b>${p.total ? Math.round(p.done * 100 / p.total) : 0}%</b></td><td class="${p.late ? 'bad' : ''}">${p.late}</td><td class="${p.lateAll ? 'bad' : ''}">${p.lateAll}</td></tr>`).join('')}</table></div>`;
   const overdue = T.filter(t => !t.done && daysInfo(t.deadline, false).cls === 'late');
   const tally = {};
   overdue.forEach(t => { if (t.pics.length <= 4) t.pics.forEach(p => { if (p !== 'All') tally[p] = (tally[p] || 0) + 1; }); });
