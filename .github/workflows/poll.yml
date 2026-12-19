@@ -1,5 +1,8 @@
 name: Ghi lại tiến độ
 on:
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/**', 'config.json']
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
