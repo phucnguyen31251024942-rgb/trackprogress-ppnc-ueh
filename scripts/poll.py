@@ -11,8 +11,8 @@ PROG_KEYS = {9: 'proposal', 10: 'lr', 12: 'dataPII', 13: 'dataStat', 14: 'fixNum
              15: 'normalize', 22: 'merge', 23: 'review', 25: 'submit'}
 
 
-def fetch(pub, gid):
-    url = f'{pub}?gid={gid}&single=true&output=csv'
+def fetch(sid, gid):
+    url = f'https://docs.google.com/spreadsheets/d/{sid}/export?format=csv&gid={gid}'
     with urllib.request.urlopen(url, timeout=60) as r:
         return list(csv.reader(io.StringIO(r.read().decode('utf-8'))))
 
@@ -24,13 +24,49 @@ def cell(rows, row, col):
         return ''
 
 
+LABEL = {5: 'Phần trước mở đầu', 10: 'Chương 1', 16: 'Chương 2', 21: '3.1, 3.2, 3.3', 24: '3.4.1', 25: '3.4.2',
+         26: '3.4.3, 3.4.4', 28: '3.5', 29: '4.1', 30: '4.2', 31: '4.3, 4.4', 33: '4.5', 34: 'Chương 5', 39: 'Tổng kết'}
+CH_META = [('pre', 'Trước mở đầu'), ('c1', 'Chương 1'), ('c2', 'Chương 2'), ('c3', 'Chương 3'),
+           ('c4', 'Chương 4'), ('c5', 'Chương 5'), ('end', 'Tổng kết')]
+
+
+def names(s):
+    return [x.strip() for x in (s or '').split(',') if x.strip()]
+
+
+def write_data(rep, prog):
+    tick = lambda v: v.upper() == 'TRUE'
+    c = lambda r, col: cell(rep, r, col)
+    chapters = []
+    for (cid, name), (writing, fb) in zip(CH_META, CHAPTERS):
+        chapters.append({
+            'id': cid, 'name': name,
+            'writing': [{'row': r, 'key': f'w:{r}', 'label': LABEL[r], 'pic': names(c(r, 6)),
+                         'deadline': c(r, 7), 'done': tick(c(r, 8))} for r in writing],
+            'fb': ({'keys': [f'fb:{fb}:0', f'fb:{fb}:1'], 'fixKey': f'fx:{fb}', 'pics': names(c(fb, 9)),
+                    'deadline': c(fb, 10), 'done': [tick(c(fb, 11)), tick(c(fb, 12))],
+                    'fixDeadline': c(fb, 13), 'fixDone': tick(c(fb, 14))} if fb else None)})
+    pr = [{'key': k, 'lkey': f'p:{k}', 'label': cell(prog, r, 3), 'pic': names(cell(prog, r, 6)),
+           'deadline': cell(prog, r, 7), 'status': cell(prog, r, 8)} for r, k in PROG_KEYS.items()]
+    new = {'chapters': chapters, 'prog': pr}
+    path = os.path.join(ROOT, 'data.json')
+    try:
+        old = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        old = None
+    if old != new:
+        json.dump(new, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('data.json đã cập nhật')
+
+
 def main():
     cfg = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
-    pub = (cfg.get('pub') or '').strip()
-    if not pub:
-        print('config.json chưa có link pub, bỏ qua.')
+    sid = (cfg.get('sheetId') or '').strip()
+    if not sid:
+        print('config.json chưa có sheetId, bỏ qua.')
         return
-    rep, prog = fetch(pub, GID_REPORT), fetch(pub, GID_PROG)
+    rep, prog = fetch(sid, GID_REPORT), fetch(sid, GID_PROG)
+    write_data(rep, prog)
     tick = lambda v: v.upper() == 'TRUE'
     cur = {}
     for writing, fb in CHAPTERS:

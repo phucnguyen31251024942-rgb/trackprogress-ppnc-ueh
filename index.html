@@ -383,15 +383,13 @@ document.addEventListener('click', e => { const b = e.target.closest('button[dat
 async function load() {
   setMsg('Đang tải...');
   try {
-    let cfg = {}; try { cfg = await (await fetch('config.json?t=' + Date.now())).json(); } catch (e) {}
-    PUB_BASE = (cfg.pub || '').trim(); demo = !PUB_BASE;
-    let log = {tasks: {}};
+    let log = {tasks: {}}, data = null;
+    try { data = await (await fetch('data.json?t=' + Date.now())).json(); } catch (e) {}
+    demo = !(data && data.chapters);
     if (demo) { state = makeDemo(); log = demoLog(); }
     else {
+      state = data;
       try { log = await (await fetch('log.json?t=' + Date.now())).json(); } catch (e) {}
-      const get = async gid => parseCSV(await (await fetch(`${PUB_BASE}?gid=${gid}&single=true&output=csv&t=${Date.now()}`)).text());
-      const [rep, prog] = await Promise.all([get(GID_REPORT), get(GID_PROG)]);
-      state = build(rep, prog);
     }
     applyLog(state, log);
     $('#upd').textContent = 'cập nhật ' + new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'});
