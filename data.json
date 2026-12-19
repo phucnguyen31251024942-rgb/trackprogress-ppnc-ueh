@@ -1,1 +1,387 @@
-{}
+{
+ "chapters": [
+  {
+   "id": "pre",
+   "name": "Trước mở đầu",
+   "writing": [
+    {
+     "row": 5,
+     "key": "w:5",
+     "label": "Phần trước mở đầu",
+     "pic": [
+      "Trọng Phúc"
+     ],
+     "deadline": "29/12/2026",
+     "done": false
+    }
+   ],
+   "fb": null
+  },
+  {
+   "id": "c1",
+   "name": "Chương 1",
+   "writing": [
+    {
+     "row": 10,
+     "key": "w:10",
+     "label": "Chương 1",
+     "pic": [
+      "Ngân Thảo",
+      "Khánh Trình"
+     ],
+     "deadline": "27/12/2026",
+     "done": false
+    }
+   ],
+   "fb": {
+    "keys": [
+     "fb:10:0",
+     "fb:10:1"
+    ],
+    "fixKey": "fx:10",
+    "pics": [
+     "Trọng Phúc",
+     "Mẫn Kỳ"
+    ],
+    "deadline": "29/12/2026",
+    "done": [
+     false,
+     false
+    ],
+    "fixDeadline": "30/12/2026",
+    "fixDone": false
+   }
+  },
+  {
+   "id": "c2",
+   "name": "Chương 2",
+   "writing": [
+    {
+     "row": 16,
+     "key": "w:16",
+     "label": "Chương 2",
+     "pic": [
+      "Minh Đức",
+      "Mai Thảo"
+     ],
+     "deadline": "27/12/2026",
+     "done": false
+    }
+   ],
+   "fb": {
+    "keys": [
+     "fb:16:0",
+     "fb:16:1"
+    ],
+    "fixKey": "fx:16",
+    "pics": [
+     "Ngân Thảo",
+     "Tài Phát"
+    ],
+    "deadline": "28/12/2026",
+    "done": [
+     false,
+     false
+    ],
+    "fixDeadline": "29/12/2026",
+    "fixDone": false
+   }
+  },
+  {
+   "id": "c3",
+   "name": "Chương 3",
+   "writing": [
+    {
+     "row": 21,
+     "key": "w:21",
+     "label": "3.1, 3.2, 3.3",
+     "pic": [
+      "Ngân Thảo",
+      "Minh Đức"
+     ],
+     "deadline": "25/12/2026",
+     "done": false
+    },
+    {
+     "row": 24,
+     "key": "w:24",
+     "label": "3.4.1",
+     "pic": [
+      "Trọng Phúc",
+      "Khánh Trình"
+     ],
+     "deadline": "26/12/2026",
+     "done": false
+    },
+    {
+     "row": 25,
+     "key": "w:25",
+     "label": "3.4.2",
+     "pic": [
+      "Phương Linh",
+      "Tài Phát"
+     ],
+     "deadline": "26/12/2026",
+     "done": false
+    },
+    {
+     "row": 26,
+     "key": "w:26",
+     "label": "3.4.3, 3.4.4",
+     "pic": [
+      "Mẫn Kỳ",
+      "Ngân Thảo"
+     ],
+     "deadline": "27/12/2026",
+     "done": false
+    },
+    {
+     "row": 28,
+     "key": "w:28",
+     "label": "3.5",
+     "pic": [
+      "Ngân Thảo",
+      "Minh Đức"
+     ],
+     "deadline": "25/12/2026",
+     "done": false
+    }
+   ],
+   "fb": {
+    "keys": [
+     "fb:21:0",
+     "fb:21:1"
+    ],
+    "fixKey": "fx:21",
+    "pics": [
+     "Mai Thảo",
+     "Khánh Trình"
+    ],
+    "deadline": "28/12/2026",
+    "done": [
+     false,
+     false
+    ],
+    "fixDeadline": "29/12/2026",
+    "fixDone": false
+   }
+  },
+  {
+   "id": "c4",
+   "name": "Chương 4",
+   "writing": [
+    {
+     "row": 29,
+     "key": "w:29",
+     "label": "4.1",
+     "pic": [
+      "Trọng Phúc",
+      "Khánh Trình"
+     ],
+     "deadline": "26/12/2026",
+     "done": false
+    },
+    {
+     "row": 30,
+     "key": "w:30",
+     "label": "4.2",
+     "pic": [
+      "Phương Linh",
+      "Tài Phát"
+     ],
+     "deadline": "26/12/2026",
+     "done": false
+    },
+    {
+     "row": 31,
+     "key": "w:31",
+     "label": "4.3, 4.4",
+     "pic": [
+      "Mẫn Kỳ",
+      "Ngân Thảo"
+     ],
+     "deadline": "27/12/2026",
+     "done": false
+    },
+    {
+     "row": 33,
+     "key": "w:33",
+     "label": "4.5",
+     "pic": [
+      "Mẫn Kỳ",
+      "Mai Thảo"
+     ],
+     "deadline": "28/12/2026",
+     "done": false
+    }
+   ],
+   "fb": {
+    "keys": [
+     "fb:29:0",
+     "fb:29:1"
+    ],
+    "fixKey": "fx:29",
+    "pics": [
+     "Minh Đức",
+     "Phương Linh"
+    ],
+    "deadline": "29/12/2026",
+    "done": [
+     false,
+     false
+    ],
+    "fixDeadline": "30/12/2026",
+    "fixDone": false
+   }
+  },
+  {
+   "id": "c5",
+   "name": "Chương 5",
+   "writing": [
+    {
+     "row": 34,
+     "key": "w:34",
+     "label": "Chương 5",
+     "pic": [
+      "Ngân Thảo",
+      "Khánh Trình"
+     ],
+     "deadline": "27/12/2026",
+     "done": false
+    }
+   ],
+   "fb": {
+    "keys": [
+     "fb:34:0",
+     "fb:34:1"
+    ],
+    "fixKey": "fx:34",
+    "pics": [
+     "Trọng Phúc",
+     "Phương Linh"
+    ],
+    "deadline": "29/12/2026",
+    "done": [
+     false,
+     false
+    ],
+    "fixDeadline": "30/12/2026",
+    "fixDone": false
+   }
+  },
+  {
+   "id": "end",
+   "name": "Tổng kết",
+   "writing": [
+    {
+     "row": 39,
+     "key": "w:39",
+     "label": "Tổng kết",
+     "pic": [
+      "Trọng Phúc"
+     ],
+     "deadline": "29/12/2026",
+     "done": false
+    }
+   ],
+   "fb": null
+  }
+ ],
+ "prog": [
+  {
+   "key": "proposal",
+   "lkey": "p:proposal",
+   "label": "Hoàn thiện proposal (gồm chốt 3 điều chung và phân nhóm)",
+   "pic": [
+    "Trọng Phúc",
+    "Phương Linh"
+   ],
+   "deadline": "20/12/2026",
+   "status": "Đang thực hiện"
+  },
+  {
+   "key": "lr",
+   "lkey": "p:lr",
+   "label": "Tìm bài tham chiếu cho từng phương pháp đã chọn",
+   "pic": [
+    "Minh Đức",
+    "Mai Thảo"
+   ],
+   "deadline": "23/12/2026",
+   "status": "Đang thực hiện"
+  },
+  {
+   "key": "dataPII",
+   "lkey": "p:dataPII",
+   "label": "Thu data PII",
+   "pic": [
+    "Mẫn Kỳ",
+    "Tài Phát"
+   ],
+   "deadline": "22/12/2026",
+   "status": "Đang thực hiện"
+  },
+  {
+   "key": "dataStat",
+   "lkey": "p:dataStat",
+   "label": "Thu data thống kê và văn bản",
+   "pic": [
+    "Khánh Trình",
+    "Ngân Thảo"
+   ],
+   "deadline": "22/12/2026",
+   "status": "Đang thực hiện"
+  },
+  {
+   "key": "fixNum",
+   "lkey": "p:fixNum",
+   "label": "Chốt số lệch và dựng file số liệu chung",
+   "pic": [
+    "Trọng Phúc"
+   ],
+   "deadline": "23/12/2026",
+   "status": "Chưa bắt đầu"
+  },
+  {
+   "key": "normalize",
+   "lkey": "p:normalize",
+   "label": "Chốt quy ước và chuẩn hoá dữ liệu",
+   "pic": [
+    "Trọng Phúc",
+    "Phương Linh"
+   ],
+   "deadline": "24/12/2026",
+   "status": "Chưa bắt đầu"
+  },
+  {
+   "key": "merge",
+   "lkey": "p:merge",
+   "label": "Gộp bản nháp và chuẩn hóa tài liệu tham khảo",
+   "pic": [
+    "Trọng Phúc"
+   ],
+   "deadline": "29/12/2026",
+   "status": "Chưa bắt đầu"
+  },
+  {
+   "key": "review",
+   "lkey": "p:review",
+   "label": "Rà soát chéo",
+   "pic": [
+    "All"
+   ],
+   "deadline": "30/12/2026",
+   "status": "Chưa bắt đầu"
+  },
+  {
+   "key": "submit",
+   "lkey": "p:submit",
+   "label": "Hoàn thiện và nộp",
+   "pic": [
+    "Trọng Phúc"
+   ],
+   "deadline": "30/12/2026",
+   "status": "Chưa bắt đầu"
+  }
+ ]
+}
