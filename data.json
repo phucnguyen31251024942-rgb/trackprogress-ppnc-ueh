@@ -333,19 +333,9 @@
    "status": "Chưa bắt đầu"
   },
   {
-   "key": "fixNum",
-   "lkey": "p:fixNum",
-   "label": "Chốt số lệch và dựng file số liệu chung",
-   "pic": [
-    "Trọng Phúc"
-   ],
-   "deadline": "23/12/2026",
-   "status": "Chưa bắt đầu"
-  },
-  {
    "key": "normalize",
    "lkey": "p:normalize",
-   "label": "Chốt quy ước và chuẩn hoá dữ liệu",
+   "label": "Chốt số liệu, quy ước và chuẩn hoá",
    "pic": [
     "Trọng Phúc",
     "Phương Linh"
@@ -366,7 +356,7 @@
   {
    "key": "review",
    "lkey": "p:review",
-   "label": "Rà soát chéo",
+   "label": "Rà soát chéo và feedback Chương 3, 4",
    "pic": [
     "All"
    ],

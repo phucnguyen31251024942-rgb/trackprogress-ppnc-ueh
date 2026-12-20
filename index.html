@@ -107,7 +107,7 @@ const CHAPTERS = [
   {id:'c4',name:'Chương 4',writing:[29,30,31,33],fb:29},
   {id:'c5',name:'Chương 5',writing:[34],fb:34},
   {id:'end',name:'Tổng kết',writing:[39],fb:null}];
-const PROG_KEYS = {9:'proposal',10:'lr',12:'dataPII',13:'dataStat',14:'fixNum',15:'normalize',22:'merge',23:'review',25:'submit'};
+const PROG_KEYS = {9:'proposal',10:'lr',12:'dataPII',13:'dataStat',14:'normalize',21:'merge',22:'review',23:'submit'};
 const PROG_ROWS = Object.keys(PROG_KEYS).map(Number);
 
 function rel(n) { const d = new Date(); d.setDate(d.getDate() + n); return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear(); }
@@ -137,10 +137,9 @@ function makeDemoBase() {
     {key:'lr',label:'Tìm bài tham chiếu',pic:['Minh Đức','Mai Thảo'],deadline:rel(2),status:'Cần review'},
     {key:'dataPII',label:'Thu data PII',pic:['Mẫn Kỳ','Tài Phát'],deadline:rel(-1),status:'Đang thực hiện'},
     {key:'dataStat',label:'Thu data thống kê và văn bản',pic:['Khánh Trình','Ngân Thảo'],deadline:rel(1),status:'Đang thực hiện'},
-    {key:'fixNum',label:'Chốt số lệch và dựng file số liệu chung',pic:['Trọng Phúc'],deadline:rel(2),status:'Chưa bắt đầu'},
-    {key:'normalize',label:'Chốt quy ước và chuẩn hoá dữ liệu',pic:['Trọng Phúc','Phương Linh'],deadline:rel(5),status:'Chưa bắt đầu'},
+    {key:'normalize',label:'Chốt số liệu, quy ước và chuẩn hoá',pic:['Trọng Phúc','Phương Linh'],deadline:rel(5),status:'Chưa bắt đầu'},
     {key:'merge',label:'Gộp bản nháp và chuẩn hóa tài liệu tham khảo',pic:['Trọng Phúc'],deadline:rel(8),status:'Chưa bắt đầu'},
-    {key:'review',label:'Rà soát chéo',pic:['All'],deadline:rel(9),status:'Chưa bắt đầu'},
+    {key:'review',label:'Rà soát chéo và feedback Chương 3, 4',pic:['All'],deadline:rel(9),status:'Chưa bắt đầu'},
     {key:'submit',label:'Hoàn thiện và nộp',pic:['Trọng Phúc'],deadline:rel(9),status:'Chưa bắt đầu'}]};
 }
 
@@ -256,13 +255,12 @@ function allTasks() {
   const nextAfterPhase = {
     proposal: 'Thu data PII và thu data thống kê (22/12)',
     lr: 'Viết Chương 2',
-    dataPII: nxProg('fixNum'), dataStat: nxProg('fixNum'),
-    fixNum: nxProg('normalize'),
+    dataPII: nxProg('normalize'), dataStat: nxProg('normalize'),
     normalize: 'Viết các phần 3.4 và Chương 4 (từ 26/12)',
     merge: nxProg('review'), review: nxProg('submit'), submit: ''
   };
   state.prog.forEach(p => {
-    T.push({title: p.label, pics: p.pic, deadline: p.deadline, done: p.status === 'Hoàn thành', at: p.at, status: p.status || 'Chưa bắt đầu', next: nextAfterPhase[p.key] || '', group: 'data', cat: ['proposal','dataPII','dataStat','fixNum','normalize'].includes(p.key) ? 'data' : p.key === 'review' ? 'fb' : 'report'});
+    T.push({title: p.label, pics: p.pic, deadline: p.deadline, done: p.status === 'Hoàn thành', at: p.at, status: p.status || 'Chưa bắt đầu', next: nextAfterPhase[p.key] || '', group: 'data', cat: ['proposal','dataPII','dataStat','normalize'].includes(p.key) ? 'data' : p.key === 'review' ? 'fb' : 'report'});
   });
   state.chapters.forEach(ch => {
     const allW = ch.writing.every(x => x.done);

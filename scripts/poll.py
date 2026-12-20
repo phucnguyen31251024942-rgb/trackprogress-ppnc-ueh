@@ -7,8 +7,8 @@ GID_REPORT, GID_PROG = '337437086', '809103888'
 CHAPTERS = [  # (writing rows, feedback row hoặc None)
     ([5], None), ([10], 10), ([16], 16), ([21, 24, 25, 26, 28], 21),
     ([29, 30, 31, 33], 29), ([34], 34), ([39], None)]
-PROG_KEYS = {9: 'proposal', 10: 'lr', 12: 'dataPII', 13: 'dataStat', 14: 'fixNum',
-             15: 'normalize', 22: 'merge', 23: 'review', 25: 'submit'}
+PROG_KEYS = {9: 'proposal', 10: 'lr', 12: 'dataPII', 13: 'dataStat', 14: 'normalize',
+             21: 'merge', 22: 'review', 23: 'submit'}
 
 
 def fetch(sid, gid):
