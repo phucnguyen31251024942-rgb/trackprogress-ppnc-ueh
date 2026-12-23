@@ -139,7 +139,7 @@ function makeDemoBase() {
     {key:'dataStat',label:'Thu data thống kê và văn bản',pic:['Khánh Trình','Ngân Thảo'],deadline:rel(1),status:'Đang thực hiện'},
     {key:'normalize',label:'Chốt số liệu, quy ước và chuẩn hoá',pic:['Trọng Phúc','Phương Linh'],deadline:rel(5),status:'Chưa bắt đầu'},
     {key:'merge',label:'Gộp bản nháp và chuẩn hóa tài liệu tham khảo',pic:['Trọng Phúc'],deadline:rel(8),status:'Chưa bắt đầu'},
-    {key:'review',label:'Rà soát chéo và feedback Chương 3, 4',pic:['All'],deadline:rel(9),status:'Chưa bắt đầu'},
+    {key:'review',label:'Rà soát chéo và feedback toàn bộ report',pic:['All'],deadline:rel(9),status:'Chưa bắt đầu'},
     {key:'submit',label:'Hoàn thiện và nộp',pic:['Trọng Phúc'],deadline:rel(9),status:'Chưa bắt đầu'}]};
 }
 
@@ -276,7 +276,10 @@ function allTasks() {
       });
       const writers = [...new Set(ch.writing.flatMap(x => x.pic))];
       const fbDone = ch.fb.done.every(Boolean);
-      T.push({title: `Chỉnh sửa ${ch.name} sau feedback`, pics: writers, deadline: ch.fb.fixDeadline, done: ch.fb.fixDone, at: ch.fb.fixAt, status: ch.fb.fixDone ? 'Đã chỉnh sửa' : (fbDone ? 'Đến lượt chỉnh sửa' : `Chờ feedback ${ch.fb.done.filter(Boolean).length}/${ch.fb.pics.length}`), next: nxProg('merge'), group: ch.id, cat: 'fb', fbs: ch.fb.pics.map((p, j) => ({n: p, d: ch.fb.done[j]}))});
+      const byPic = {};
+      ch.writing.forEach(w => { const k = w.pic.join(', '); (byPic[k] = byPic[k] || {pics: w.pic, labels: []}).labels.push(w.label); });
+      const parts = ch.writing.length > 1 ? Object.values(byPic) : null;
+      T.push({title: `Chỉnh sửa ${ch.name} sau feedback`, parts, pics: writers, deadline: ch.fb.fixDeadline, done: ch.fb.fixDone, at: ch.fb.fixAt, status: ch.fb.fixDone ? 'Đã chỉnh sửa' : (fbDone ? 'Đến lượt chỉnh sửa' : `Chờ feedback ${ch.fb.done.filter(Boolean).length}/${ch.fb.pics.length}`), next: nxProg('merge'), group: ch.id, cat: 'fb', fbs: ch.fb.pics.map((p, j) => ({n: p, d: ch.fb.done[j]}))});
     }
   });
   const sod = d => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
@@ -304,10 +307,19 @@ function taskHtml(t) {
   const d = t.deadline ? t.deadline.slice(0,5) : '--';
   const small = t.done ? 'xong' : (di.txt.split('· ')[1] || '');
   return `<div class="task ${t.done ? (t.lateDays > 0 ? 'done donelate' : 'done') : di.cls}"><div class="dd"><b>${esc(d)}</b><small>${esc(small)}</small></div><div class="body"><div class="chead"><div class="t">${esc(t.title)}</div>${tagHtml(t)}</div>
-    <div class="meta">${esc(t.pics.length > 4 ? 'Cả nhóm' : t.pics.map(x => x === 'All' ? 'Cả nhóm' : x).join(', '))}</div>
+    <div class="meta">${whoHtml(t)}</div>
     ${fbLine(t)}${t.next && !t.done ? `<div class="nx">Sau đó: ${esc(t.next)}</div>` : ''}</div></div>`;
 }
 
+function whoHtml(t) {
+  if (t.parts) return 'Ai viết phần nào sửa phần đó:<br>' + t.parts.map(p => `${esc(p.labels.join(', '))}: ${esc(p.pics.join(', '))}`).join('<br>');
+  return esc(t.pics.length > 4 ? 'Cả nhóm' : t.pics.map(x => x === 'All' ? 'Cả nhóm' : x).join(', '));
+}
+function myPart(t) {
+  if (!t.parts) return t;
+  const own = t.parts.filter(p => p.pics.includes(me()));
+  return own.length ? Object.assign({}, t, {title: `${t.title}: phần ${own.flatMap(p => p.labels).join(', ')}`, pics: [...new Set(own.flatMap(p => p.pics))], parts: null}) : t;
+}
 function lateH(t) { if (t.done) return t.lateHrs || 0; const d = parseD(t.deadline); return (d && new Date() > d) ? Math.floor((new Date() - d) / 3600000) : 0; }
 function fmtH(h) { return h < 1 ? '<1 giờ' : h < 24 ? `${h} giờ` : `${Math.floor(h / 24)} ngày ${h % 24} giờ`; }
 function personStats(T) {
@@ -334,7 +346,7 @@ function groupTasks(T, id) {
 }
 function miniHtml(t) {
   const di = daysInfo(t.deadline, t.done);
-  return `<div class="mini ${t.done ? (t.lateDays > 0 ? 'done donelate' : 'done') : di.cls}"><div class="d">${esc(t.deadline ? t.deadline.slice(0,5) : '--')}</div><div class="x"><div>${esc(t.title)}</div><div class="m">${esc(t.pics.length > 4 ? 'Cả nhóm' : t.pics.map(x => x === 'All' ? 'Cả nhóm' : x).join(', '))}${lateH(t) ? ` · <b class="late">${t.done ? 'xong trễ' : 'trễ'} ${fmtH(lateH(t))}</b>` : ''}</div>${fbLine(t)}</div>${tagHtml(t)}</div>`;
+  return `<div class="mini ${t.done ? (t.lateDays > 0 ? 'done donelate' : 'done') : di.cls}"><div class="d">${esc(t.deadline ? t.deadline.slice(0,5) : '--')}</div><div class="x"><div>${esc(t.title)}</div><div class="m">${whoHtml(t)}${lateH(t) ? ` · <b class="late">${t.done ? 'xong trễ' : 'trễ'} ${fmtH(lateH(t))}</b>` : ''}</div>${fbLine(t)}</div>${tagHtml(t)}</div>`;
 }
 
 function render() {
@@ -347,7 +359,7 @@ function render() {
   const PS = personStats(T);
   let mineH = '';
   if (me()) {
-    const mine = T.filter(isMine).sort((a, b) => dkey(a) - dkey(b));
+    const mine = T.filter(isMine).map(myPart).sort((a, b) => dkey(a) - dkey(b));
     const ms = PS.find(p => p.n === me()) || {done: 0, total: 0, late: 0, hours: 0};
     mineH += `<h3>Việc của ${esc(me())}</h3><div class="meta" style="margin:-4px 0 6px">Tiến độ ${ms.total ? Math.round(ms.done * 100 / ms.total) : 0}% · <span class="${ms.late ? 'late' : ''}">đang trễ ${ms.late}${ms.late ? ' (' + fmtH(ms.hours) + ')' : ''}</span></div>`;
     [['data','Dữ liệu'],['report','Viết report'],['fb','Feedback và chỉnh sửa']].forEach(([cat, title]) => {
