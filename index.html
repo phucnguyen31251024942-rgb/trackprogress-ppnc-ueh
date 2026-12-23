@@ -275,9 +275,9 @@ function allTasks() {
       ch.fb.pics.forEach((p, i) => {
         T.push({title: `Feedback ${ch.name}`, pics: [p], deadline: ch.fb.deadline, done: ch.fb.done[i], at: (ch.fb.at || [])[i], status: ch.fb.done[i] ? 'Đã feedback' : (allW ? 'Đến lượt bạn feedback' : 'Chờ chương viết xong'), next: `Người viết chỉnh sửa ${ch.name} (hạn ${ch.fb.fixDeadline.slice(0,5)})`, group: ch.id, cat: 'fb', fbs: ch.fb.pics.map((p, j) => ({n: p, d: ch.fb.done[j]}))});
       });
-      const fbDone = ch.fb.done.every(Boolean), multi = ch.writing.length > 1;
+      const multi = ch.writing.length > 1;
       ch.writing.forEach(w => {
-        T.push({title: `Chỉnh sửa ${multi ? `${ch.name} - ${w.label}` : ch.name} sau feedback`, multi, pics: w.pic, deadline: ch.fb.fixDeadline, done: !!w.fixDone, at: w.fixAt, status: w.fixDone ? 'Đã chỉnh sửa' : (fbDone ? 'Đến lượt chỉnh sửa' : `Chờ feedback ${ch.fb.done.filter(Boolean).length}/${ch.fb.pics.length}`), next: nxProg('merge'), group: ch.id, cat: 'fb', fbs: ch.fb.pics.map((p, j) => ({n: p, d: ch.fb.done[j]}))});
+        T.push({title: `Chỉnh sửa ${multi ? `${ch.name} - ${w.label}` : ch.name} sau feedback`, pics: w.pic, deadline: ch.fb.fixDeadline, done: !!w.fixDone, at: w.fixAt, status: w.fixDone ? 'Đã chỉnh sửa' : 'Chưa chỉnh sửa', next: nxProg('merge'), group: ch.id, cat: 'fb'});
       });
     }
   });
@@ -333,7 +333,7 @@ function groupTasks(T, id) {
       if (seenFb) return; seenFb = true;
       const k = t.fbs.filter(x => x.d).length, all = k === t.fbs.length;
       out.push(Object.assign({}, t, {pics: t.fbs.map(x => x.n), done: all, status: all ? 'Đã feedback đủ' : `Feedback ${k}/${t.fbs.length}`}));
-    } else out.push(t.multi ? Object.assign({}, t, {fbs: null}) : t);
+    } else out.push(t);
   });
   return out;
 }
