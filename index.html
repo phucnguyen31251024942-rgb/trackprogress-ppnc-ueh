@@ -147,7 +147,7 @@ function makeDemo() {
   const d = makeDemoBase();
   d.chapters.forEach(ch => {
     ch.writing.forEach(w => w.key = 'w:' + w.row);
-    if (ch.fb) { const r = ch.writing[0].row; const f = ch.id === 'c3' ? 21 : ch.id === 'c4' ? 29 : r; ch.fb.keys = [`fb:${f}:0`, `fb:${f}:1`]; ch.fb.fixKey = 'fx:' + f; }
+    if (ch.fb) { const r = ch.writing[0].row; const f = ch.id === 'c3' ? 21 : ch.id === 'c4' ? 29 : r; ch.fb.keys = [`fb:${f}:0`, `fb:${f}:1`]; ch.writing.forEach(w => { w.fixKey = 'fx:' + w.row; w.fixDone = ch.fb.fixDone; }); }
   });
   d.prog.forEach(p => p.lkey = 'p:' + p.key);
   return d;
@@ -162,7 +162,7 @@ function applyLog(st, log) {
   const at = k => { const e = log && log.tasks && log.tasks[k]; return e && e.doneAt && !e.seed ? new Date(e.doneAt) : null; };
   st.chapters.forEach(ch => {
     ch.writing.forEach(w => { w.at = at(w.key); });
-    if (ch.fb) { ch.fb.at = ch.fb.keys.map(at); ch.fb.fixAt = at(ch.fb.fixKey); }
+    if (ch.fb) { ch.fb.at = ch.fb.keys.map(at); ch.writing.forEach(w => { w.fixAt = at(w.fixKey || 'fx:' + w.row); }); }
   });
   st.prog.forEach(p => { p.at = at(p.lkey); });
 }
@@ -208,8 +208,8 @@ function build(rep, prog) {
   const c = (row, col) => ((rep[row-1] || [])[col-1] || '').trim();
   const chapters = CHAPTERS.map(ch => ({
     id: ch.id, name: ch.name,
-    writing: ch.writing.map(row => ({row, key: 'w:' + row, label: LABEL[row], pic: names(c(row,6)), deadline: c(row,7), done: tick(c(row,8))})),
-    fb: ch.fb ? {keys: [`fb:${ch.fb}:0`, `fb:${ch.fb}:1`], fixKey: 'fx:' + ch.fb, pics: names(c(ch.fb,9)), deadline: c(ch.fb,10), done: [tick(c(ch.fb,11)), tick(c(ch.fb,12))], fixDeadline: c(ch.fb,13), fixDone: tick(c(ch.fb,14))} : null
+    writing: ch.writing.map(row => ({row, key: 'w:' + row, label: LABEL[row], pic: names(c(row,6)), deadline: c(row,7), done: tick(c(row,8)), ...(ch.fb ? {fixKey: 'fx:' + row, fixDone: tick(c(row,14))} : {})})),
+    fb: ch.fb ? {keys: [`fb:${ch.fb}:0`, `fb:${ch.fb}:1`], pics: names(c(ch.fb,9)), deadline: c(ch.fb,10), done: [tick(c(ch.fb,11)), tick(c(ch.fb,12))], fixDeadline: c(ch.fb,13)} : null
   }));
   const p = (row, col) => ((prog[row-1] || [])[col-1] || '').trim();
   return {chapters, prog: PROG_ROWS.map(row => ({key: PROG_KEYS[row], lkey: 'p:' + PROG_KEYS[row], label: p(row,3), pic: names(p(row,6)), deadline: p(row,7), status: p(row,8)}))};
@@ -230,7 +230,8 @@ function chapterStatus(ch) {
   if (!ch.fb) return {cls:'t-ok', text:'Xong'};
   const waiting = ch.fb.pics.filter((p, i) => !ch.fb.done[i]);
   if (waiting.length) return {cls:'t-wait', text:`Feedback ${ch.fb.pics.length - waiting.length}/${ch.fb.pics.length}: chờ ${waiting.join(', ')}`};
-  if (!ch.fb.fixDone) return {cls:'t-blue', text:'Chờ chỉnh sửa sau feedback'};
+  const fx = w.filter(x => x.fixDone).length;
+  if (fx < w.length) return {cls:'t-blue', text: w.length > 1 ? `Chỉnh sửa ${fx}/${w.length} phần` : 'Chờ chỉnh sửa sau feedback'};
   return {cls:'t-ok', text:'Xong'};
 }
 
@@ -274,12 +275,10 @@ function allTasks() {
       ch.fb.pics.forEach((p, i) => {
         T.push({title: `Feedback ${ch.name}`, pics: [p], deadline: ch.fb.deadline, done: ch.fb.done[i], at: (ch.fb.at || [])[i], status: ch.fb.done[i] ? 'Đã feedback' : (allW ? 'Đến lượt bạn feedback' : 'Chờ chương viết xong'), next: `Người viết chỉnh sửa ${ch.name} (hạn ${ch.fb.fixDeadline.slice(0,5)})`, group: ch.id, cat: 'fb', fbs: ch.fb.pics.map((p, j) => ({n: p, d: ch.fb.done[j]}))});
       });
-      const writers = [...new Set(ch.writing.flatMap(x => x.pic))];
-      const fbDone = ch.fb.done.every(Boolean);
-      const byPic = {};
-      ch.writing.forEach(w => { const k = w.pic.join(', '); (byPic[k] = byPic[k] || {pics: w.pic, labels: []}).labels.push(w.label); });
-      const parts = ch.writing.length > 1 ? Object.values(byPic) : null;
-      T.push({title: `Chỉnh sửa ${ch.name} sau feedback`, parts, pics: writers, deadline: ch.fb.fixDeadline, done: ch.fb.fixDone, at: ch.fb.fixAt, status: ch.fb.fixDone ? 'Đã chỉnh sửa' : (fbDone ? 'Đến lượt chỉnh sửa' : `Chờ feedback ${ch.fb.done.filter(Boolean).length}/${ch.fb.pics.length}`), next: nxProg('merge'), group: ch.id, cat: 'fb', fbs: ch.fb.pics.map((p, j) => ({n: p, d: ch.fb.done[j]}))});
+      const fbDone = ch.fb.done.every(Boolean), multi = ch.writing.length > 1;
+      ch.writing.forEach(w => {
+        T.push({title: `Chỉnh sửa ${multi ? `${ch.name} - ${w.label}` : ch.name} sau feedback`, multi, pics: w.pic, deadline: ch.fb.fixDeadline, done: !!w.fixDone, at: w.fixAt, status: w.fixDone ? 'Đã chỉnh sửa' : (fbDone ? 'Đến lượt chỉnh sửa' : `Chờ feedback ${ch.fb.done.filter(Boolean).length}/${ch.fb.pics.length}`), next: nxProg('merge'), group: ch.id, cat: 'fb', fbs: ch.fb.pics.map((p, j) => ({n: p, d: ch.fb.done[j]}))});
+      });
     }
   });
   const sod = d => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
@@ -312,13 +311,7 @@ function taskHtml(t) {
 }
 
 function whoHtml(t) {
-  if (t.parts) return 'Ai viết phần nào sửa phần đó:<br>' + t.parts.map(p => `${esc(p.labels.join(', '))}: ${esc(p.pics.join(', '))}`).join('<br>');
   return esc(t.pics.length > 4 ? 'Cả nhóm' : t.pics.map(x => x === 'All' ? 'Cả nhóm' : x).join(', '));
-}
-function myPart(t) {
-  if (!t.parts) return t;
-  const own = t.parts.filter(p => p.pics.includes(me()));
-  return own.length ? Object.assign({}, t, {title: `${t.title}: phần ${own.flatMap(p => p.labels).join(', ')}`, pics: [...new Set(own.flatMap(p => p.pics))], parts: null}) : t;
 }
 function lateH(t) { if (t.done) return t.lateHrs || 0; const d = parseD(t.deadline); return (d && new Date() > d) ? Math.floor((new Date() - d) / 3600000) : 0; }
 function fmtH(h) { return h < 1 ? '<1 giờ' : h < 24 ? `${h} giờ` : `${Math.floor(h / 24)} ngày ${h % 24} giờ`; }
@@ -340,7 +333,7 @@ function groupTasks(T, id) {
       if (seenFb) return; seenFb = true;
       const k = t.fbs.filter(x => x.d).length, all = k === t.fbs.length;
       out.push(Object.assign({}, t, {pics: t.fbs.map(x => x.n), done: all, status: all ? 'Đã feedback đủ' : `Feedback ${k}/${t.fbs.length}`}));
-    } else out.push(t);
+    } else out.push(t.multi ? Object.assign({}, t, {fbs: null}) : t);
   });
   return out;
 }
@@ -359,7 +352,7 @@ function render() {
   const PS = personStats(T);
   let mineH = '';
   if (me()) {
-    const mine = T.filter(isMine).map(myPart).sort((a, b) => dkey(a) - dkey(b));
+    const mine = T.filter(isMine).sort((a, b) => dkey(a) - dkey(b));
     const ms = PS.find(p => p.n === me()) || {done: 0, total: 0, late: 0, hours: 0};
     mineH += `<h3>Việc của ${esc(me())}</h3><div class="meta" style="margin:-4px 0 6px">Tiến độ ${ms.total ? Math.round(ms.done * 100 / ms.total) : 0}% · <span class="${ms.late ? 'late' : ''}">đang trễ ${ms.late}${ms.late ? ' (' + fmtH(ms.hours) + ')' : ''}</span></div>`;
     [['data','Dữ liệu'],['report','Viết report'],['fb','Feedback và chỉnh sửa']].forEach(([cat, title]) => {

@@ -42,10 +42,11 @@ def write_data(rep, prog):
         chapters.append({
             'id': cid, 'name': name,
             'writing': [{'row': r, 'key': f'w:{r}', 'label': LABEL[r], 'pic': names(c(r, 6)),
-                         'deadline': c(r, 7), 'done': tick(c(r, 8))} for r in writing],
-            'fb': ({'keys': [f'fb:{fb}:0', f'fb:{fb}:1'], 'fixKey': f'fx:{fb}', 'pics': names(c(fb, 9)),
+                         'deadline': c(r, 7), 'done': tick(c(r, 8)),
+                         **({'fixKey': f'fx:{r}', 'fixDone': tick(c(r, 14))} if fb else {})} for r in writing],
+            'fb': ({'keys': [f'fb:{fb}:0', f'fb:{fb}:1'], 'pics': names(c(fb, 9)),
                     'deadline': c(fb, 10), 'done': [tick(c(fb, 11)), tick(c(fb, 12))],
-                    'fixDeadline': c(fb, 13), 'fixDone': tick(c(fb, 14))} if fb else None)})
+                    'fixDeadline': c(fb, 13)} if fb else None)})
     pr = [{'key': k, 'lkey': f'p:{k}', 'label': cell(prog, r, 3), 'pic': names(cell(prog, r, 6)),
            'deadline': cell(prog, r, 7), 'status': cell(prog, r, 8)} for r, k in PROG_KEYS.items()]
     new = {'chapters': chapters, 'prog': pr}
@@ -75,7 +76,8 @@ def main():
         if fb:
             cur[f'fb:{fb}:0'] = tick(cell(rep, fb, 11))
             cur[f'fb:{fb}:1'] = tick(cell(rep, fb, 12))
-            cur[f'fx:{fb}'] = tick(cell(rep, fb, 14))
+            for r in writing:  # mỗi phần một ô tick riêng ở cột N
+                cur[f'fx:{r}'] = tick(cell(rep, r, 14))
     for r, k in PROG_KEYS.items():
         cur[f'p:{k}'] = cell(prog, r, 8) == 'Hoàn thành'
 

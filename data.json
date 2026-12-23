@@ -31,7 +31,9 @@
       "Khánh Trình"
      ],
      "deadline": "28/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:10",
+     "fixDone": false
     }
    ],
    "fb": {
@@ -39,7 +41,6 @@
      "fb:10:0",
      "fb:10:1"
     ],
-    "fixKey": "fx:10",
     "pics": [
      "Trọng Phúc",
      "Mẫn Kỳ"
@@ -49,8 +50,7 @@
      false,
      false
     ],
-    "fixDeadline": "31/12/2026",
-    "fixDone": false
+    "fixDeadline": "31/12/2026"
    }
   },
   {
@@ -66,7 +66,9 @@
       "Mai Thảo"
      ],
      "deadline": "28/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:16",
+     "fixDone": false
     }
    ],
    "fb": {
@@ -74,7 +76,6 @@
      "fb:16:0",
      "fb:16:1"
     ],
-    "fixKey": "fx:16",
     "pics": [
      "Ngân Thảo",
      "Tài Phát"
@@ -84,8 +85,7 @@
      false,
      false
     ],
-    "fixDeadline": "30/12/2026",
-    "fixDone": false
+    "fixDeadline": "30/12/2026"
    }
   },
   {
@@ -101,7 +101,9 @@
       "Minh Đức"
      ],
      "deadline": "26/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:21",
+     "fixDone": false
     },
     {
      "row": 24,
@@ -112,7 +114,9 @@
       "Khánh Trình"
      ],
      "deadline": "27/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:24",
+     "fixDone": false
     },
     {
      "row": 25,
@@ -123,7 +127,9 @@
       "Tài Phát"
      ],
      "deadline": "27/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:25",
+     "fixDone": false
     },
     {
      "row": 26,
@@ -134,7 +140,9 @@
       "Ngân Thảo"
      ],
      "deadline": "28/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:26",
+     "fixDone": false
     },
     {
      "row": 28,
@@ -145,7 +153,9 @@
       "Minh Đức"
      ],
      "deadline": "26/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:28",
+     "fixDone": false
     }
    ],
    "fb": {
@@ -153,7 +163,6 @@
      "fb:21:0",
      "fb:21:1"
     ],
-    "fixKey": "fx:21",
     "pics": [
      "Mai Thảo",
      "Khánh Trình"
@@ -163,8 +172,7 @@
      false,
      false
     ],
-    "fixDeadline": "30/12/2026",
-    "fixDone": false
+    "fixDeadline": "30/12/2026"
    }
   },
   {
@@ -180,7 +188,9 @@
       "Khánh Trình"
      ],
      "deadline": "27/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:29",
+     "fixDone": false
     },
     {
      "row": 30,
@@ -191,7 +201,9 @@
       "Tài Phát"
      ],
      "deadline": "27/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:30",
+     "fixDone": false
     },
     {
      "row": 31,
@@ -202,7 +214,9 @@
       "Ngân Thảo"
      ],
      "deadline": "28/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:31",
+     "fixDone": false
     },
     {
      "row": 33,
@@ -213,7 +227,9 @@
       "Mai Thảo"
      ],
      "deadline": "29/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:33",
+     "fixDone": false
     }
    ],
    "fb": {
@@ -221,7 +237,6 @@
      "fb:29:0",
      "fb:29:1"
     ],
-    "fixKey": "fx:29",
     "pics": [
      "Minh Đức",
      "Phương Linh"
@@ -231,8 +246,7 @@
      false,
      false
     ],
-    "fixDeadline": "31/12/2026",
-    "fixDone": false
+    "fixDeadline": "31/12/2026"
    }
   },
   {
@@ -248,7 +262,9 @@
       "Khánh Trình"
      ],
      "deadline": "29/12/2026",
-     "done": false
+     "done": false,
+     "fixKey": "fx:34",
+     "fixDone": false
     }
    ],
    "fb": {
@@ -256,7 +272,6 @@
      "fb:34:0",
      "fb:34:1"
     ],
-    "fixKey": "fx:34",
     "pics": [
      "Trọng Phúc",
      "Phương Linh"
@@ -266,8 +281,7 @@
      false,
      false
     ],
-    "fixDeadline": "31/12/2026",
-    "fixDone": false
+    "fixDeadline": "31/12/2026"
    }
   },
   {
