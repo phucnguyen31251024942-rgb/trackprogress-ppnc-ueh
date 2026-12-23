@@ -257,7 +257,7 @@ function allTasks() {
     proposal: 'Thu data PII và thu data thống kê (22/12)',
     lr: 'Viết Chương 2',
     dataPII: nxProg('normalize'), dataStat: nxProg('normalize'),
-    normalize: 'Viết các phần 3.4 và Chương 4 (từ 27/12)',
+    normalize: 'Viết Chương 4 (từ 27/12), rồi tới Chương 3 (30/12)',
     merge: nxProg('review'), review: nxProg('submit'), submit: ''
   };
   state.prog.forEach(p => {
@@ -391,11 +391,12 @@ function render() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) { tab = b.dataset.tab; render(); } });
 
+const padDates = o => JSON.parse(JSON.stringify(o).replace(/"(\d{1,2})\/(\d{1,2})\/(\d{4})"/g, (m, a, b, y) => `"${a.padStart(2, '0')}/${b.padStart(2, '0')}/${y}"`));
 async function load() {
   setMsg('Đang tải...');
   try {
     let log = {tasks: {}}, data = null;
-    try { data = await (await fetch('data.json?t=' + Date.now())).json(); } catch (e) {}
+    try { data = padDates(await (await fetch('data.json?t=' + Date.now())).json()); } catch (e) {}
     demo = !(data && data.chapters);
     if (demo) { state = makeDemo(); log = demoLog(); }
     else {

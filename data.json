@@ -12,7 +12,7 @@
       "Minh Đức",
       "Mai Thảo"
      ],
-     "deadline": "30/12/2026",
+     "deadline": "2/1/2027",
      "done": false
     }
    ],
@@ -65,7 +65,7 @@
       "Minh Đức",
       "Mai Thảo"
      ],
-     "deadline": "28/12/2026",
+     "deadline": "30/12/2026",
      "done": false,
      "fixKey": "fx:16",
      "fixDone": false
@@ -80,12 +80,12 @@
      "Ngân Thảo",
      "Tài Phát"
     ],
-    "deadline": "29/12/2026",
+    "deadline": "31/12/2026",
     "done": [
      false,
      false
     ],
-    "fixDeadline": "30/12/2026"
+    "fixDeadline": "1/1/2027"
    }
   },
   {
@@ -100,7 +100,7 @@
       "Ngân Thảo",
       "Minh Đức"
      ],
-     "deadline": "26/12/2026",
+     "deadline": "30/12/2026",
      "done": false,
      "fixKey": "fx:21",
      "fixDone": false
@@ -113,7 +113,7 @@
       "Trọng Phúc",
       "Khánh Trình"
      ],
-     "deadline": "27/12/2026",
+     "deadline": "30/12/2026",
      "done": false,
      "fixKey": "fx:24",
      "fixDone": false
@@ -126,7 +126,7 @@
       "Phương Linh",
       "Tài Phát"
      ],
-     "deadline": "27/12/2026",
+     "deadline": "30/12/2026",
      "done": false,
      "fixKey": "fx:25",
      "fixDone": false
@@ -139,7 +139,7 @@
       "Mẫn Kỳ",
       "Ngân Thảo"
      ],
-     "deadline": "28/12/2026",
+     "deadline": "30/12/2026",
      "done": false,
      "fixKey": "fx:26",
      "fixDone": false
@@ -152,7 +152,7 @@
       "Ngân Thảo",
       "Minh Đức"
      ],
-     "deadline": "26/12/2026",
+     "deadline": "30/12/2026",
      "done": false,
      "fixKey": "fx:28",
      "fixDone": false
@@ -167,12 +167,12 @@
      "Mai Thảo",
      "Khánh Trình"
     ],
-    "deadline": "29/12/2026",
+    "deadline": "31/12/2026",
     "done": [
      false,
      false
     ],
-    "fixDeadline": "30/12/2026"
+    "fixDeadline": "1/1/2027"
    }
   },
   {
@@ -296,7 +296,7 @@
       "Minh Đức",
       "Mai Thảo"
      ],
-     "deadline": "30/12/2026",
+     "deadline": "2/1/2027",
      "done": false
     }
    ],
@@ -367,7 +367,7 @@
     "Minh Đức",
     "Mai Thảo"
    ],
-   "deadline": "30/12/2026",
+   "deadline": "2/1/2027",
    "status": "Chưa bắt đầu"
   },
   {
@@ -377,7 +377,7 @@
    "pic": [
     "All"
    ],
-   "deadline": "31/12/2026",
+   "deadline": "3/1/2027",
    "status": "Chưa bắt đầu"
   },
   {
@@ -387,7 +387,7 @@
    "pic": [
     "Trọng Phúc"
    ],
-   "deadline": "31/12/2026",
+   "deadline": "3/1/2027",
    "status": "Chưa bắt đầu"
   }
  ]
