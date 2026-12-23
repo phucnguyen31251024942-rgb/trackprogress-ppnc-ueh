@@ -409,8 +409,20 @@ async function load() {
   } catch (e) { setMsg('Không tải được dữ liệu từ sheet: ' + e.message, true); }
   render();
 }
-load();
-setInterval(load, 120000);
+// trang đang mở là bản cũ thì tự tải lại bản mới
+async function checkNew() {
+  try {
+    const src = window.PAGE_SRC, txt = await (await fetch(location.pathname + '?v=' + Date.now(), {cache: 'no-store'})).text();
+    if (!txt.includes('id="root"') || txt.includes(src)) return;
+    const key = 'rl' + txt.length;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+    location.replace(location.pathname + '?v=' + Date.now());
+  } catch (e) {}
+}
+window.PAGE_SRC = document.currentScript.textContent;
+load(); checkNew();
+setInterval(() => { load(); checkNew(); }, 120000);
 </script>
 </body>
 </html>
