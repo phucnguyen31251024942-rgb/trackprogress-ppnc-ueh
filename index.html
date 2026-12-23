@@ -226,7 +226,7 @@ const mine = pics => me() && pics.includes(me());
 
 function chapterStatus(ch) {
   const w = ch.writing, wd = w.filter(x => x.done).length;
-  if (wd < w.length) return {cls:'t-idle', text: w.length > 1 ? `Đang viết ${wd}/${w.length} phần` : 'Đang viết'};
+  if (wd < w.length) return {cls:'t-idle', text: w.length > 1 ? `Đang viết ${wd}/${w.length} phần` : ch.fb ? 'Đang viết' : 'Chưa xong'};
   if (!ch.fb) return {cls:'t-ok', text:'Xong'};
   const waiting = ch.fb.pics.filter((p, i) => !ch.fb.done[i]);
   if (waiting.length) return {cls:'t-wait', text:`Feedback ${ch.fb.pics.length - waiting.length}/${ch.fb.pics.length}: chờ ${waiting.join(', ')}`};
@@ -268,7 +268,7 @@ function allTasks() {
       let next = '';
       if (ch.fb) next = `Feedback ${ch.name}: ${ch.fb.pics.join(', ')} (hạn ${ch.fb.deadline.slice(0,5)}), bắt đầu khi cả chương viết xong`;
       else next = nxProg('merge');
-      T.push({title: ch.writing.length === 1 ? `Viết ${w.label}` : `Viết ${ch.name} - ${w.label}`, pics: w.pic, deadline: w.deadline, done: w.done, at: w.at, status: w.done ? 'Đã viết xong' : 'Chưa xong', next, group: ch.id, cat: 'report'});
+      T.push({title: !ch.fb ? (w.label.startsWith('Phần') ? w.label : `Phần ${w.label}`) : ch.writing.length === 1 ? `Viết ${w.label}` : `Viết ${ch.name} - ${w.label}`, pics: w.pic, deadline: w.deadline, done: w.done, at: w.at, status: w.done ? (ch.fb ? 'Đã viết xong' : 'Đã xong') : 'Chưa xong', next, group: ch.id, cat: 'report'});
     });
     if (ch.fb) {
       ch.fb.pics.forEach((p, i) => {
