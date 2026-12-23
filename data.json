@@ -9,7 +9,8 @@
      "key": "w:5",
      "label": "Phần trước mở đầu",
      "pic": [
-      "Trọng Phúc"
+      "Minh Đức",
+      "Mai Thảo"
      ],
      "deadline": "30/12/2026",
      "done": false
@@ -278,7 +279,8 @@
      "key": "w:39",
      "label": "Tổng kết",
      "pic": [
-      "Trọng Phúc"
+      "Minh Đức",
+      "Mai Thảo"
      ],
      "deadline": "30/12/2026",
      "done": false
@@ -346,9 +348,10 @@
   {
    "key": "merge",
    "lkey": "p:merge",
-   "label": "Gộp bản nháp và chuẩn hóa tài liệu tham khảo",
+   "label": "Gộp bản nháp, chuẩn hóa tài liệu tham khảo và định dạng report",
    "pic": [
-    "Trọng Phúc"
+    "Minh Đức",
+    "Mai Thảo"
    ],
    "deadline": "30/12/2026",
    "status": "Chưa bắt đầu"
