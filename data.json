@@ -9,7 +9,6 @@
      "key": "w:5",
      "label": "Phần trước mở đầu",
      "pic": [
-      "Minh Đức",
       "Mai Thảo"
      ],
      "deadline": "1/1/2027",
@@ -293,8 +292,7 @@
      "key": "w:39",
      "label": "Tổng kết",
      "pic": [
-      "Minh Đức",
-      "Mai Thảo"
+      "Trọng Phúc"
      ],
      "deadline": "1/1/2027",
      "done": false
@@ -362,7 +360,7 @@
   {
    "key": "merge",
    "lkey": "p:merge",
-   "label": "Gộp bản nháp, chuẩn hóa tài liệu tham khảo và định dạng report",
+   "label": "Gộp bản nháp và định dạng report",
    "pic": [
     "Minh Đức",
     "Mai Thảo"
