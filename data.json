@@ -358,17 +358,6 @@
    "status": "Đang thực hiện"
   },
   {
-   "key": "merge",
-   "lkey": "p:merge",
-   "label": "Gộp bản nháp và định dạng report",
-   "pic": [
-    "Minh Đức",
-    "Mai Thảo"
-   ],
-   "deadline": "1/1/2027",
-   "status": "Chưa bắt đầu"
-  },
-  {
    "key": "review",
    "lkey": "p:review",
    "label": "Rà soát chéo và feedback toàn bộ report",

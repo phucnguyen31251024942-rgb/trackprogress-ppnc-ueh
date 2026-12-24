@@ -107,7 +107,7 @@ const CHAPTERS = [
   {id:'c4',name:'Chương 4',writing:[29,30,31,33],fb:29},
   {id:'c5',name:'Chương 5',writing:[34],fb:34},
   {id:'end',name:'Tổng kết',writing:[39],fb:null}];
-const PROG_KEYS = {9:'proposal',10:'lr',12:'dataPII',13:'dataStat',14:'normalize',21:'merge',22:'review',23:'submit'};
+const PROG_KEYS = {9:'proposal',10:'lr',12:'dataPII',13:'dataStat',14:'normalize',21:'review',22:'submit'};
 const PROG_ROWS = Object.keys(PROG_KEYS).map(Number);
 
 function rel(n) { const d = new Date(); d.setDate(d.getDate() + n); return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear(); }
@@ -138,7 +138,6 @@ function makeDemoBase() {
     {key:'dataPII',label:'Thu data PII',pic:['Mẫn Kỳ','Tài Phát'],deadline:rel(-1),status:'Đang thực hiện'},
     {key:'dataStat',label:'Thu data thống kê và văn bản',pic:['Khánh Trình','Ngân Thảo'],deadline:rel(1),status:'Đang thực hiện'},
     {key:'normalize',label:'Chốt số liệu, quy ước và chuẩn hoá',pic:['Trọng Phúc','Phương Linh'],deadline:rel(5),status:'Chưa bắt đầu'},
-    {key:'merge',label:'Gộp bản nháp và chuẩn hóa tài liệu tham khảo',pic:['Trọng Phúc'],deadline:rel(8),status:'Chưa bắt đầu'},
     {key:'review',label:'Rà soát chéo và feedback toàn bộ report',pic:['All'],deadline:rel(9),status:'Chưa bắt đầu'},
     {key:'submit',label:'Hoàn thiện và nộp',pic:['Trọng Phúc'],deadline:rel(9),status:'Chưa bắt đầu'}]};
 }
@@ -258,7 +257,7 @@ function allTasks() {
     lr: 'Viết Chương 2',
     dataPII: nxProg('normalize'), dataStat: nxProg('normalize'),
     normalize: 'Viết Chương 4 (từ 27/12), rồi tới Chương 3 (29 và 30/12)',
-    merge: nxProg('review'), review: nxProg('submit'), submit: ''
+    review: nxProg('submit'), submit: ''
   };
   state.prog.forEach(p => {
     T.push({title: p.label, pics: p.pic, deadline: p.deadline, done: p.status === 'Hoàn thành', at: p.at, status: p.status || 'Chưa bắt đầu', next: nextAfterPhase[p.key] || '', group: 'data', cat: ['proposal','dataPII','dataStat','normalize'].includes(p.key) ? 'data' : p.key === 'review' ? 'fb' : 'report'});
@@ -268,7 +267,7 @@ function allTasks() {
     ch.writing.forEach(w => {
       let next = '';
       if (ch.fb) next = `Feedback ${ch.name}: ${ch.fb.pics.join(', ')} (hạn ${ch.fb.deadline.slice(0,5)}), bắt đầu khi cả chương viết xong`;
-      else next = nxProg('merge');
+      else next = nxProg('review');
       T.push({title: !ch.fb ? (w.label.startsWith('Phần') ? w.label : `Phần ${w.label}`) : ch.writing.length === 1 ? `Viết ${w.label}` : `Viết ${ch.name} - ${w.label}`, pics: w.pic, deadline: w.deadline, done: w.done, at: w.at, status: w.done ? (ch.fb ? 'Đã viết xong' : 'Đã xong') : 'Chưa xong', next, group: ch.id, cat: 'report'});
     });
     if (ch.fb) {
@@ -277,7 +276,7 @@ function allTasks() {
       });
       const multi = ch.writing.length > 1;
       ch.writing.forEach(w => {
-        T.push({title: `Chỉnh sửa ${multi ? `${ch.name} - ${w.label}` : ch.name} sau feedback`, pics: w.pic, deadline: ch.fb.fixDeadline, done: !!w.fixDone, at: w.fixAt, status: w.fixDone ? 'Đã chỉnh sửa' : 'Chưa chỉnh sửa', next: nxProg('merge'), group: ch.id, cat: 'fb'});
+        T.push({title: `Chỉnh sửa ${multi ? `${ch.name} - ${w.label}` : ch.name} sau feedback`, pics: w.pic, deadline: ch.fb.fixDeadline, done: !!w.fixDone, at: w.fixAt, status: w.fixDone ? 'Đã chỉnh sửa' : 'Chưa chỉnh sửa', next: nxProg('review'), group: ch.id, cat: 'fb'});
       });
     }
   });
@@ -381,7 +380,7 @@ function render() {
     const st = chapterStatus(ch);
     groupH += `<div class="card"><div class="chead"><div class="name">${esc(ch.name)}</div><span class="tag ${st.cls}">${esc(st.text)}</span></div>${groupTasks(T, ch.id).map(miniHtml).join('')}</div>`;
   });
-  groupH += `<div class="card"><div class="chead"><div class="name">Gộp, rà soát, nộp</div></div>${T.filter(t => t.group === 'data' && t.cat !== 'data').map(miniHtml).join('')}</div>`;
+  groupH += `<div class="card"><div class="chead"><div class="name">Rà soát, nộp</div></div>${T.filter(t => t.group === 'data' && t.cat !== 'data').map(miniHtml).join('')}</div>`;
 
   let h = demo ? '<div class="note">Đang xem thử với dữ liệu mẫu. Chưa nối với sheet.</div>' : '';
   h += `<div class="tabs"><button data-tab="mine" class="${tab === 'mine' ? 'on' : ''}">Của bạn</button><button data-tab="group" class="${tab === 'group' ? 'on' : ''}">Cả nhóm</button></div>`;
