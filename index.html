@@ -107,7 +107,7 @@ const CHAPTERS = [
   {id:'c4',name:'Chương 4',writing:[29,30,31,33],fb:29},
   {id:'c5',name:'Chương 5',writing:[34],fb:34},
   {id:'end',name:'Tổng kết',writing:[39],fb:null}];
-const PROG_KEYS = {9:'proposal',10:'lr',12:'dataPII',13:'dataStat',14:'normalize',21:'review',22:'submit'};
+const PROG_KEYS = {9:'proposal',10:'lr',12:'dataPII',13:'dataStat',14:'normalize',22:'review',23:'submit'};
 const PROG_ROWS = Object.keys(PROG_KEYS).map(Number);
 
 function rel(n) { const d = new Date(); d.setDate(d.getDate() + n); return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0') + '/' + d.getFullYear(); }
