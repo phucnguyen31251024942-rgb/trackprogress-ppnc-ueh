@@ -187,7 +187,7 @@
       "Khánh Trình"
      ],
      "deadline": "27/12/2026",
-     "done": false,
+     "done": true,
      "fixKey": "fx:29",
      "fixDone": false
     },
@@ -200,7 +200,7 @@
       "Tài Phát"
      ],
      "deadline": "27/12/2026",
-     "done": false,
+     "done": true,
      "fixKey": "fx:30",
      "fixDone": false
     },
