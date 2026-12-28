@@ -112,10 +112,14 @@
    "doneAt": null
   },
   "w:29": {
-   "doneAt": "2026-12-27T18:31:48Z"
+   "doneAt": "2026-12-27T18:31:48Z",
+   "note": "Nhóm trưởng xác nhận xong đúng hạn 27/12; doneAt là giờ bot quét, không phải giờ xong",
+   "seed": true
   },
   "w:30": {
-   "doneAt": "2026-12-27T18:31:48Z"
+   "doneAt": "2026-12-27T18:31:48Z",
+   "note": "Nhóm trưởng xác nhận xong đúng hạn 27/12; doneAt là giờ bot quét, không phải giờ xong",
+   "seed": true
   },
   "w:31": {
    "doneAt": null
