@@ -122,7 +122,9 @@
    "seed": true
   },
   "w:31": {
-   "doneAt": "2026-12-28T20:45:05Z"
+   "doneAt": "2026-12-28T20:45:05Z",
+   "note": "Nhóm trưởng xác nhận xong đúng hạn 28/12; doneAt là giờ bot quét, không phải giờ xong",
+   "seed": true
   },
   "w:33": {
    "doneAt": null
