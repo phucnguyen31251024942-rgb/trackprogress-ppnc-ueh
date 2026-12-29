@@ -29,7 +29,7 @@
       "Ngân Thảo",
       "Khánh Trình"
      ],
-     "deadline": "28/12/2026",
+     "deadline": "30/12/2026",
      "done": false,
      "fixKey": "fx:10",
      "fixDone": false
@@ -44,7 +44,7 @@
      "Trọng Phúc",
      "Mẫn Kỳ"
     ],
-    "deadline": "30/12/2026",
+    "deadline": "31/12/2026",
     "done": [
      false,
      false
@@ -100,7 +100,7 @@
       "Minh Đức"
      ],
      "deadline": "29/12/2026",
-     "done": false,
+     "done": true,
      "fixKey": "fx:21",
      "fixDone": false
     },
@@ -260,7 +260,7 @@
       "Ngân Thảo",
       "Khánh Trình"
      ],
-     "deadline": "29/12/2026",
+     "deadline": "31/12/2026",
      "done": false,
      "fixKey": "fx:34",
      "fixDone": false
@@ -275,7 +275,7 @@
      "Trọng Phúc",
      "Phương Linh"
     ],
-    "deadline": "30/12/2026",
+    "deadline": "1/1/2027",
     "done": [
      false,
      false
