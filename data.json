@@ -30,7 +30,7 @@
       "Khánh Trình"
      ],
      "deadline": "30/12/2026",
-     "done": false,
+     "done": true,
      "fixKey": "fx:10",
      "fixDone": false
     }
@@ -261,7 +261,7 @@
       "Khánh Trình"
      ],
      "deadline": "31/12/2026",
-     "done": false,
+     "done": true,
      "fixKey": "fx:34",
      "fixDone": false
     }
