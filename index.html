@@ -228,12 +228,7 @@ const mine = pics => me() && pics.includes(me());
 function chapterStatus(ch) {
   const w = ch.writing, wd = w.filter(x => x.done).length;
   if (wd < w.length) return {cls:'t-idle', text: w.length > 1 ? `Đang viết ${wd}/${w.length} phần` : ch.fb ? 'Đang viết' : 'Chưa xong'};
-  if (!ch.fb) return {cls:'t-ok', text:'Xong'};
-  const waiting = ch.fb.pics.filter((p, i) => !ch.fb.done[i]);
-  if (waiting.length) return {cls:'t-wait', text:`Feedback ${ch.fb.pics.length - waiting.length}/${ch.fb.pics.length}: chờ ${waiting.join(', ')}`};
-  const fx = w.filter(x => x.fixDone).length;
-  if (fx < w.length) return {cls:'t-blue', text: w.length > 1 ? `Chỉnh sửa ${fx}/${w.length} phần` : 'Chờ chỉnh sửa sau feedback'};
-  return {cls:'t-ok', text:'Xong'};
+  return {cls:'t-ok', text: ch.fb ? 'Đã viết xong' : 'Xong'};
 }
 
 function daysInfo(dstr, done) {
@@ -266,22 +261,10 @@ function allTasks() {
     T.push({title: p.label, pics: p.pic, deadline: p.deadline, done: p.status === 'Hoàn thành', at: p.at, status: p.status || 'Chưa bắt đầu', next: nextAfterPhase[p.key] || '', group: 'data', cat: ['proposal','dataPII','dataStat','normalize'].includes(p.key) ? 'data' : p.key === 'review' ? 'fb' : 'report'});
   });
   state.chapters.forEach(ch => {
-    const allW = ch.writing.every(x => x.done);
     ch.writing.forEach(w => {
-      let next = '';
-      if (ch.fb) next = `Feedback ${ch.name}: ${ch.fb.pics.join(', ')} (hạn ${ch.fb.deadline.slice(0,5)}), bắt đầu khi cả chương viết xong`;
-      else next = nxProg('review');
+      const next = nxProg('review');
       T.push({title: !ch.fb ? (w.label.startsWith('Phần') ? w.label : `Phần ${w.label}`) : ch.writing.length === 1 ? `Viết ${w.label}` : `Viết ${ch.name} - ${w.label}`, pics: w.pic, deadline: w.deadline, done: w.done, at: w.at, status: w.done ? (ch.fb ? 'Đã viết xong' : 'Đã xong') : 'Chưa xong', next, group: ch.id, cat: 'report'});
     });
-    if (ch.fb) {
-      ch.fb.pics.forEach((p, i) => {
-        T.push({title: `Feedback ${ch.name}`, pics: [p], deadline: ch.fb.deadline, done: ch.fb.done[i], at: (ch.fb.at || [])[i], status: ch.fb.done[i] ? 'Đã feedback' : (allW ? 'Đến lượt bạn feedback' : 'Chờ chương viết xong'), next: `Người viết chỉnh sửa ${ch.name} (hạn ${ch.fb.fixDeadline.slice(0,5)})`, group: ch.id, cat: 'fb', fbs: ch.fb.pics.map((p, j) => ({n: p, d: ch.fb.done[j]}))});
-      });
-      const multi = ch.writing.length > 1;
-      ch.writing.forEach(w => {
-        T.push({title: `Chỉnh sửa ${multi ? `${ch.name} - ${w.label}` : ch.name} sau feedback`, pics: w.pic, deadline: ch.fb.fixDeadline, done: !!w.fixDone, at: w.fixAt, status: w.fixDone ? 'Đã chỉnh sửa' : 'Chưa chỉnh sửa', next: nxProg('review'), group: ch.id, cat: 'fb'});
-      });
-    }
   });
   const sod = d => { const x = new Date(d); x.setHours(0,0,0,0); return x; };
   T.forEach(t => {
@@ -357,7 +340,7 @@ function render() {
     const mine = T.filter(isMine).sort((a, b) => dkey(a) - dkey(b));
     const ms = PS.find(p => p.n === me()) || {done: 0, total: 0, late: 0, hours: 0};
     mineH += `<h3>Việc của ${esc(me())}</h3><div class="meta" style="margin:-4px 0 6px">Tiến độ ${ms.total ? Math.round(ms.done * 100 / ms.total) : 0}% · <span class="${ms.late ? 'late' : ''}">đang trễ ${ms.late}${ms.late ? ' (' + fmtH(ms.hours) + ')' : ''}</span></div>`;
-    [['data','Dữ liệu'],['report','Viết report'],['fb','Feedback và chỉnh sửa']].forEach(([cat, title]) => {
+    [['data','Dữ liệu'],['report','Viết report'],['fb','Rà soát']].forEach(([cat, title]) => {
       const open = mine.filter(t => t.cat === cat && !t.done);
       mineH += `<h2>${title} · còn ${open.length}</h2>`;
       mineH += open.length ? open.map(taskHtml).join('') : '<div class="note">Không còn việc.</div>';
