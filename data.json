@@ -46,7 +46,7 @@
     ],
     "deadline": "31/12/2026",
     "done": [
-     false,
+     true,
      false
     ],
     "fixDeadline": "31/12/2026"
@@ -65,7 +65,7 @@
       "Mai Thảo"
      ],
      "deadline": "30/12/2026",
-     "done": false,
+     "done": true,
      "fixKey": "fx:16",
      "fixDone": false
     }
@@ -152,7 +152,7 @@
       "Minh Đức"
      ],
      "deadline": "30/12/2026",
-     "done": false,
+     "done": true,
      "fixKey": "fx:28",
      "fixDone": false
     }
@@ -277,7 +277,7 @@
     ],
     "deadline": "1/1/2027",
     "done": [
-     false,
+     true,
      false
     ],
     "fixDeadline": "31/12/2026"
