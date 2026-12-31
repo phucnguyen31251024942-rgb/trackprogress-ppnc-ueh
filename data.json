@@ -295,7 +295,7 @@
       "Trọng Phúc"
      ],
      "deadline": "1/1/2027",
-     "done": false
+     "done": true
     }
    ],
    "fb": null
@@ -366,7 +366,7 @@
     "Claude của TP"
    ],
    "deadline": "2/1/2027",
-   "status": "Chưa bắt đầu"
+   "status": "Đang thực hiện"
   },
   {
    "key": "submit",
