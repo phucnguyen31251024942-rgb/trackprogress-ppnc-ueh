@@ -32,7 +32,7 @@
      "deadline": "30/12/2026",
      "done": true,
      "fixKey": "fx:10",
-     "fixDone": false
+     "fixDone": true
     }
    ],
    "fb": {
@@ -47,7 +47,7 @@
     "deadline": "31/12/2026",
     "done": [
      true,
-     false
+     true
     ],
     "fixDeadline": "31/12/2026"
    }
@@ -67,7 +67,7 @@
      "deadline": "30/12/2026",
      "done": true,
      "fixKey": "fx:16",
-     "fixDone": false
+     "fixDone": true
     }
    ],
    "fb": {
@@ -81,8 +81,8 @@
     ],
     "deadline": "31/12/2026",
     "done": [
-     false,
-     false
+     true,
+     true
     ],
     "fixDeadline": "1/1/2027"
    }
@@ -102,7 +102,7 @@
      "deadline": "29/12/2026",
      "done": true,
      "fixKey": "fx:21",
-     "fixDone": false
+     "fixDone": true
     },
     {
      "row": 24,
@@ -115,7 +115,7 @@
      "deadline": "29/12/2026",
      "done": true,
      "fixKey": "fx:24",
-     "fixDone": false
+     "fixDone": true
     },
     {
      "row": 25,
@@ -128,7 +128,7 @@
      "deadline": "29/12/2026",
      "done": true,
      "fixKey": "fx:25",
-     "fixDone": false
+     "fixDone": true
     },
     {
      "row": 26,
@@ -141,7 +141,7 @@
      "deadline": "30/12/2026",
      "done": true,
      "fixKey": "fx:26",
-     "fixDone": false
+     "fixDone": true
     },
     {
      "row": 28,
@@ -154,7 +154,7 @@
      "deadline": "30/12/2026",
      "done": true,
      "fixKey": "fx:28",
-     "fixDone": false
+     "fixDone": true
     }
    ],
    "fb": {
@@ -168,8 +168,8 @@
     ],
     "deadline": "31/12/2026",
     "done": [
-     false,
-     false
+     true,
+     true
     ],
     "fixDeadline": "1/1/2027"
    }
@@ -189,7 +189,7 @@
      "deadline": "27/12/2026",
      "done": true,
      "fixKey": "fx:29",
-     "fixDone": false
+     "fixDone": true
     },
     {
      "row": 30,
@@ -202,7 +202,7 @@
      "deadline": "27/12/2026",
      "done": true,
      "fixKey": "fx:30",
-     "fixDone": false
+     "fixDone": true
     },
     {
      "row": 31,
@@ -215,7 +215,7 @@
      "deadline": "28/12/2026",
      "done": true,
      "fixKey": "fx:31",
-     "fixDone": false
+     "fixDone": true
     },
     {
      "row": 33,
@@ -228,7 +228,7 @@
      "deadline": "29/12/2026",
      "done": true,
      "fixKey": "fx:33",
-     "fixDone": false
+     "fixDone": true
     }
    ],
    "fb": {
@@ -242,8 +242,8 @@
     ],
     "deadline": "30/12/2026",
     "done": [
-     false,
-     false
+     true,
+     true
     ],
     "fixDeadline": "31/12/2026"
    }
@@ -263,7 +263,7 @@
      "deadline": "31/12/2026",
      "done": true,
      "fixKey": "fx:34",
-     "fixDone": false
+     "fixDone": true
     }
    ],
    "fb": {
@@ -278,7 +278,7 @@
     "deadline": "1/1/2027",
     "done": [
      true,
-     false
+     true
     ],
     "fixDeadline": "31/12/2026"
    }

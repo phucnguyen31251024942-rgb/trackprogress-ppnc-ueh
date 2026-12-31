@@ -1,70 +1,114 @@
 {
  "tasks": {
   "fb:10:0": {
-   "doneAt": "2026-12-31T16:13:22Z"
+   "doneAt": "2026-12-31T16:13:22Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fb:10:1": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fb:16:0": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fb:16:1": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fb:21:0": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fb:21:1": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fb:29:0": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fb:29:1": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fb:34:0": {
-   "doneAt": "2026-12-31T16:13:22Z"
+   "doneAt": "2026-12-31T16:13:22Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fb:34:1": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:10": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:16": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:21": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:24": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:25": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:26": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:28": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:29": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:30": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:31": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:33": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "fx:34": {
-   "doneAt": null
+   "doneAt": "2026-12-31T16:21:42Z",
+   "note": "Nhóm trưởng xác nhận tối 31/12 là đã xong; feedback không tính trễ",
+   "seed": true
   },
   "p:dataPII": {
    "doneAt": "2026-12-22T13:39:12Z"
@@ -145,5 +189,5 @@
    "doneAt": null
   }
  },
- "updated": "2026-12-31T16:13:22Z"
+ "updated": "2026-12-31T16:21:42Z"
 }
